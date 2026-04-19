@@ -1,46 +1,84 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { X, Menu } from "lucide-react";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-const links = [
-  { href: "/", label: "Accueil" },
-  { href: "/projects", label: "Mes projets" },
-  { href: "/contact", label: "Contact" },
-];
+type NavDict = Dictionary["nav"];
 
-export default function Nav() {
+export default function Nav({ lang, dict }: { lang: string; dict: NavDict }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { href: `/${lang}`,          label: dict.home },
+    { href: `/${lang}/projects`, label: dict.projects },
+    { href: `/${lang}/contact`,  label: dict.contact },
+  ];
+
+  function switchLang() {
+    const other = lang === "fr" ? "en" : "fr";
+    const stripped = pathname.replace(/^\/(fr|en)/, "") || "/";
+    router.push(`/${other}${stripped}`);
+    setOpen(false);
+  }
+
+  // close drawer on route change
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  // lock body scroll when drawer is open
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
   return (
-    <nav style={{
-      position: "fixed", top: "1.1rem", left: "50%", transform: "translateX(-50%)",
-      zIndex: 900, background: "rgba(4,6,30,.80)", backdropFilter: "blur(20px)",
-      border: "1px solid rgba(255,255,255,.1)", borderRadius: "14px",
-      display: "inline-flex", alignItems: "center", gap: "2.4rem",
-      padding: ".6rem 9rem", boxShadow: "0 4px 32px rgba(0,0,0,.45)", whiteSpace: "nowrap",
-    }}>
-      {links.map(({ href, label }) => {
-        const active = pathname === href;
-        return (
-          <Link key={href} href={href} style={{
-            position: "relative", fontFamily: "var(--ff)", fontSize: "1rem", fontWeight: 500,
-            color: "var(--txt)", padding: ".25rem 0 .55rem", transition: "all .3s",
-            ...(active ? {
-              background: "linear-gradient(90deg,#2FACF7 0%,#519FFC 40%,#3934F1 100%)",
-              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
-            } : {}),
-          }}>
-            {label}
-            {active && (
-              <span style={{
-                position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)",
-                width: 6, height: 6, borderRadius: "50%",
-                background: "#2FACF7", boxShadow: "0 0 8px 2px rgba(47,172,247,.9)",
-                display: "block",
-              }} />
-            )}
-          </Link>
-        );
-      })}
-    </nav>
+    <>
+      {/* ── DESKTOP NAV ── */}
+      <nav className="nav-desktop">
+        {links.map(({ href, label }) => {
+          const active = pathname === href;
+          return (
+            <Link key={href} href={href} className={`nav-link${active ? " nav-link-active" : ""}`}>
+              {label}
+              {active && <span className="nav-dot" />}
+            </Link>
+          );
+        })}
+        <button className="nav-lang" onClick={switchLang}>{dict.switchLang}</button>
+      </nav>
+
+      {/* ── MOBILE NAV ── */}
+      <header className="nav-mobile-bar">
+        <span className="nav-mobile-logo">MG</span>
+        <div className="nav-mobile-actions">
+          <button className="nav-lang nav-lang-mobile" onClick={switchLang}>{dict.switchLang}</button>
+          <button className="nav-burger" onClick={() => setOpen(true)} aria-label="Menu">
+            <Menu size={22} strokeWidth={2} />
+          </button>
+        </div>
+      </header>
+
+      {/* ── DRAWER ── */}
+      <div className={`nav-drawer-backdrop${open ? " open" : ""}`} onClick={() => setOpen(false)} />
+      <div className={`nav-drawer${open ? " open" : ""}`}>
+        <button className="nav-drawer-close" onClick={() => setOpen(false)} aria-label="Fermer">
+          <X size={22} strokeWidth={2} />
+        </button>
+        <nav className="nav-drawer-links">
+          {links.map(({ href, label }) => {
+            const active = pathname === href;
+            return (
+              <Link key={href} href={href} className={`nav-drawer-link${active ? " active" : ""}`}>
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <button className="nav-lang nav-drawer-lang" onClick={switchLang}>{dict.switchLang}</button>
+      </div>
+    </>
   );
 }

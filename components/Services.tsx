@@ -1,4 +1,7 @@
 import { DATA } from "@/data/portfolio";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
+
+type ServicesDict = Dictionary["services"];
 
 const icons: Record<string, React.ReactNode> = {
   pipeline: (
@@ -27,17 +30,17 @@ const icons: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function Services() {
+export default function Services({ dict }: { dict: ServicesDict }) {
   return (
     <div className="sec">
-      <h2 className="sec-title">Ce que je <span className="gt">fais</span></h2>
+      <h2 className="sec-title"><span className="gt">{dict.title}</span></h2>
       <div className="svc-grid">
         {DATA.services.map((s, i) => (
           <div key={i} className="svc-card reveal">
             <div className="svc-icon">{icons[s.icon]}</div>
-            <div className="svc-tag">● {s.tag}</div>
-            <div className="svc-title">{s.title}</div>
-            <div className="svc-desc">{s.desc}</div>
+            <div className="svc-tag">● {dict.items[i].tag}</div>
+            <div className="svc-title">{dict.items[i].title}</div>
+            <div className="svc-desc">{dict.items[i].desc}</div>
           </div>
         ))}
       </div>

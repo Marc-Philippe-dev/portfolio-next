@@ -1,0 +1,83 @@
+{
+  "nav": { "home": "Accueil", "projects": "Mes projets", "contact": "Contact", "switchLang": "EN" },
+  "hero": {
+    "jobTitle": "Data Engineer\n& Analyste.",
+    "ctaPrimary": "Me contacter →",
+    "ctaSecondary": "Mes projets",
+    "statLabels": ["Clients Satisfaits", "Confidentialité", "Notes Positives", "Projets effectués"]
+  },
+  "about": {
+    "paragraphs": [
+      "Je suis Data Engineer spécialisé dans la conception et le déploiement de pipelines de données scalables, l'orchestration de workflows complexes et la transformation de données brutes en insights actionnables.",
+      "Mon expertise couvre l'ensemble de la chaîne de valeur data : ingestion, transformation (ELT/ETL), stockage en data warehouse, et visualisation — sur des environnements cloud AWS et Azure.",
+      "Actuellement en poste en France, j'interviens sur des architectures data modernes (Airflow, Spark, dbt, Kafka) avec un focus constant sur la qualité, la fiabilité et la performance des systèmes."
+    ]
+  },
+  "skills": {
+    "categories": ["Data engineering & analytics", "Development tools"]
+  },
+  "services": {
+    "title": "Ce que je fais",
+    "items": [
+      { "tag": "Data Pipelines & ETL", "title": "Pipeline de données", "desc": "Conception et déploiement de pipelines ELT/ETL robustes avec Airflow, Spark ou dbt — pour ingérer, transformer et livrer vos données à grande échelle." },
+      { "tag": "Data Analysis & Insights", "title": "Analytics & dashboarding", "desc": "Modélisation dimensionnelle, métriques fiables et visualisation via Power BI ou Tableau pour transformer vos données en décisions stratégiques." },
+      { "tag": "Data Architecture", "title": "Architecture data", "desc": "Conception d'architectures data modernes (lakehouse, data warehouse, streaming) adaptées à vos volumes et cas d'usage, sur AWS ou Azure." },
+      { "tag": "Cloud & DevOps Data", "title": "Cloud data solutions", "desc": "Architecture et déploiement de solutions data cloud-native sur AWS ou Azure, optimisées pour la performance, la sécurité et les coûts." }
+    ]
+  },
+  "formations": {
+    "sectionTitle": "Mes\nFormations",
+    "items": [
+      "Master of Computer Applications (MCA) — DataScale\nGestion de données et extraction de connaissances à large échelle\nUniversité Paris-Saclay",
+      "Master's degree, Embedded Systems and Internet of Things\nHigher Institute of Computer Science and Multimedia of Gabes (ISIMG)",
+      "Bachelor's degree, Computer Science\nFaculty of Sciences, University of Gabes\nMention : Good"
+    ]
+  },
+  "experiences": {
+    "sectionTitle": "Expériences professionnelles",
+    "items": [
+      { "role": "Data Engineer", "desc": "Conception et développement d'un pipeline de collecte de données d'usage Microsoft 365 sur Microsoft Fabric, dans le cadre de la transformation data de l'entreprise." },
+      { "role": "Co-fondateur & Concepteur de bases de données", "desc": "Co-création d'une startup spécialisée dans le design et développement web & mobile.\nConception et modélisation des bases de données pour les produits de la startup." },
+      { "role": "Développeur Web", "desc": "Conception et développement d'applications web adaptées aux besoins de clients variés.\nDéploiement et maintenance d'infrastructures front-end et back-end." },
+      { "role": "Formateur Web – Club IoT de l'ISIMG", "desc": "Animation de sessions de formation en développement web (HTML, CSS, JavaScript, frameworks modernes).\nEncadrement d'étudiants sur des projets IoT et web." }
+    ]
+  },
+  "testimonials": {
+    "sectionTitle": "Mots aimables de clients satisfaits",
+    "items": [
+      { "quote": "Son professionnalisme, sa rapidité et son dévouement à fournir des résultats exceptionnels ont été évidents tout au long de notre projet. Son enthousiasme pour chaque facette du développement est remarquable.", "name": "Michael Johnson", "role": "Directeur d'AlphaStream Technologies" },
+      { "quote": "Son professionnalisme, sa rapidité et son dévouement à fournir des résultats exceptionnels ont été évidents tout au long de notre projet. Je le recommande vivement pour tout projet ambitieux.", "name": "Michael Johnson", "role": "Directeur d'AlphaStream Technologies" },
+      { "quote": "Collaborer avec Marc a été un plaisir absolu. Son professionnalisme, sa rapidité et son dévouement à fournir des résultats exceptionnels ont été évidents tout au long de notre collaboration.", "name": "Michael Johnson", "role": "Directeur d'AlphaStream Technologies" }
+    ]
+  },
+  "cta": {
+    "text": "Vos données ont de la valeur — donnons-leur une architecture à la hauteur.",
+    "sub": "Prenez RDV aujourd'hui et discutons de la façon dont je peux transformer vos données brutes en actifs stratégiques.",
+    "btn": "Prendre un RDV"
+  },
+  "projects": {
+    "heroLine1": "UNE SÉLECTION DE",
+    "heroLine2": "MES PROJETS",
+    "engineeringLabel": "— Data Engineering & Pipelines",
+    "analyticsLabel": "— Analytics & Visualisation",
+    "viewLink": "Voir en détail →",
+    "engineering": [
+      { "title": "Data warehouse d'un système de vente", "desc": "Pipeline ELT ingérant des données historiques de vente depuis plusieurs sources (un système ERP et un CRM) vers un data warehouse SQL Server." },
+      { "title": "Outil de transformation d'une BD Neo4J vers une BD relationnelle  ", "desc": "Définition des règles de transformation et mise en place du pipeline." },
+      { "title": "Data lakehouse sur AWS ", "desc": "Conception d'un lakehouse (S3 + Glue + Athena) des tendances performantes sur YouTube avec gestion des accès, partitionnement optimisé et catalogue de données automatisé." },
+      { "title": "Modélisation dbt & Data Quality de données de consommation energétique Parisienne", "desc": "Modèles dbt avec tests de qualité via Great Expectations, documentation automatique et CI/CD sur GitHub Actions."}
+    ],
+    "analytics": [
+      { "title": "Dashboard KPIs temps réel", "desc": "Dashboard Power BI basée sur la couche gold du data warehoure de ventes SQL Server" }
+    ]
+  },
+  "contact": {
+    "heroLine1": "GET IN",
+    "heroLine2": "TOUCH",
+    "phoneLabel": "N° Téléphone",
+    "emailLabel": "Email",
+    "locationLabel": "Localisation",
+    "form": { "name": "Votre nom", "email": "Votre mail", "subject": "L'objet", "message": "Message", "send": "Envoyer →", "sent": "Message envoyé ✓" }
+  }
+}
+

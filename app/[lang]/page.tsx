@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
 import About from "@/components/About";
@@ -9,24 +10,29 @@ import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import RevealWrapper from "@/components/RevealWrapper";
+import { getDictionary, hasLocale } from "./dictionaries";
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = getDictionary(lang);
+
   return (
     <RevealWrapper>
-      <Hero />
+      <Hero dict={dict.hero} />
       <Ticker />
-      <About />
+      <About dict={dict.about} />
       <div className="hdiv" />
-      <Skills />
+      <Skills dict={dict.skills} />
       <div className="hdiv" />
-      <Services />
+      <Services dict={dict.services} />
       <div className="hdiv" />
-      <Formations />
+      <Formations dict={dict.formations} />
       <div className="hdiv" />
-      <Experiences />
+      <Experiences dict={dict.experiences} />
       <div className="hdiv" />
-      <Testimonials />
-      <CTA />
+      {/* <Testimonials dict={dict.testimonials} /> */}
+      <CTA dict={dict.cta} />
       <Footer />
     </RevealWrapper>
   );

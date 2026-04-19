@@ -2,13 +2,16 @@
 import { useState } from "react";
 import { Database, Wrench } from "lucide-react";
 import { DATA } from "@/data/portfolio";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
+
+type SkillsDict = Dictionary["skills"];
 
 const tabIcons: Record<string, React.ReactNode> = {
   database: <Database size={15} strokeWidth={1.8} />,
   tools:    <Wrench size={15} strokeWidth={1.8} />,
 };
 
-export default function Skills() {
+export default function Skills({ dict }: { dict: SkillsDict }) {
   const [active, setActive] = useState(0);
   const cat = DATA.skillsCategories[active];
   return (
@@ -18,7 +21,7 @@ export default function Skills() {
         {DATA.skillsCategories.map((c, i) => (
           <button key={i} className={`sk-tab${i === active ? " active" : ""}`} onClick={() => setActive(i)}>
             {i === active && <span className="sk-tab-dot" />}
-            {tabIcons[c.icon] ?? c.icon} {c.label}
+            {tabIcons[c.icon] ?? c.icon} {dict.categories[i]}
           </button>
         ))}
       </div>

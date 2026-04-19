@@ -1,10 +1,13 @@
 "use client";
 import { useState } from "react";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-export default function ContactForm() {
+type FormDict = Dictionary["contact"]["form"];
+
+export default function ContactForm({ dict }: { dict: FormDict }) {
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     setSent(true);
     setTimeout(() => setSent(false), 3000);
@@ -14,13 +17,13 @@ export default function ContactForm() {
   return (
     <form className="cform" onSubmit={handleSubmit}>
       <div className="frow">
-        <input className="fi" type="text" placeholder="Votre nom" required />
-        <input className="fi" type="email" placeholder="Votre mail" required />
+        <input className="fi" type="text" placeholder={dict.name} required />
+        <input className="fi" type="email" placeholder={dict.email} required />
       </div>
-      <input className="fi" type="text" placeholder="L'objet" required />
-      <textarea className="fi" placeholder="Message" required />
+      <input className="fi" type="text" placeholder={dict.subject} required />
+      <textarea className="fi" placeholder={dict.message} required />
       <button type="submit" className="btn btn-primary" style={{ alignSelf: "flex-start" }}>
-        {sent ? "Message envoyé ✓" : "Envoyer →"}
+        {sent ? dict.sent : dict.send}
       </button>
     </form>
   );

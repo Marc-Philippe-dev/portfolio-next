@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { DATA } from "@/data/portfolio";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-export default function CTA() {
-  const { ctaText, ctaSub, ctaBtn } = DATA;
+type CTADict = Dictionary["cta"];
+
+export default function CTA({ dict }: { dict: CTADict }) {
   return (
     <div className="cta">
-      <p className="cta-title">{ctaText}</p>
-      <p className="cta-sub">{ctaSub}</p>
-      <Link href="/contact" className="btn btn-cta">{ctaBtn} →</Link>
+      <p className="cta-title">{dict.text}</p>
+      <p className="cta-sub">{dict.sub}</p>
+      <Link href="contact" className="btn btn-cta">{dict.btn} →</Link>
     </div>
   );
 }

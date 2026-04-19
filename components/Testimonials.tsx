@@ -2,20 +2,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import { DATA } from "@/data/portfolio";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-export default function Testimonials() {
+type TestDict = Dictionary["testimonials"];
+
+export default function Testimonials({ dict }: { dict: TestDict }) {
   const [idx, setIdx] = useState(0);
-  const total = DATA.testimonials.length;
+  const total = dict.items.length;
   return (
     <div className="sec">
-      <h2 className="sec-title">Mots aimables de <span className="gt-ul">clients satisfaits</span></h2>
+      <h2 className="sec-title" dangerouslySetInnerHTML={{ __html: dict.sectionTitle.replace(/(.+) ([\w]+)$/, '$1 <span class="gt-ul">$2</span>') }} />
       <div className="test-carousel">
         <div className="test-track" style={{ transform: `translateX(-${idx * (50 + 2)}%)` }}>
-          {DATA.testimonials.map((t, i) => (
+          {dict.items.map((t, i) => (
             <div key={i} className="test-card">
               <p className="test-quote">&ldquo;{t.quote}&rdquo;</p>
               <div className="test-author">
-                <div className="test-av"><Image src={t.avatar} alt={t.name} width={50} height={50} /></div>
+                <div className="test-av"><Image src={DATA.testimonials[i].avatar} alt={t.name} width={50} height={50} /></div>
                 <div>
                   <div className="test-name">{t.name}</div>
                   <div className="test-role-txt">{t.role}</div>
