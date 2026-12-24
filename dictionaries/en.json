@@ -9,8 +9,8 @@
   "about": {
     "paragraphs": [
       "I am a Data Engineer specializing in designing and deploying scalable data pipelines, orchestrating complex workflows, and transforming raw data into actionable insights.",
-      "My expertise spans the entire data value chain: ingestion, transformation (ELT/ETL), data warehouse storage, and visualization — across AWS and Azure cloud environments.",
-      "Currently working in France, I build modern data architectures (Airflow, Spark, dbt, Kafka) with a constant focus on quality, reliability, and system performance."
+      "My expertise covers the whole data value chain: ingestion, transformation (ELT/ETL), modelling and visualization, with Microsoft Fabric, Azure, Databricks and PySpark.",
+      "I hold a Master's degree in Datascale from Université Paris-Saclay and worked at Orange Innovation. I am available immediately, in the Paris region and anywhere in France."
     ]
   },
   "skills": {
@@ -36,8 +36,9 @@
   "experiences": {
     "sectionTitle": "Professional experience",
     "items": [
-      { "role": "Data Engineer", "desc": "Design and development of a Microsoft 365 usage data collection pipeline on Microsoft Fabric, as part of the company's data transformation initiative." },
+      { "role": "Data Engineer", "desc": "Designed a three-layer lakehouse on Microsoft Fabric (PySpark, Data Factory) to track Microsoft 365 usage across the group.\nBuilt Power BI dashboards (star schema, DAX) to match licences to real usage and monitor the digital footprint.\nProtected personal data through anonymization and access limited by business scope." },
       { "role": "Co-founder & Database Designer", "desc": "Co-creation of a startup specializing in web & mobile design and development.\nDatabase design and modeling for the startup's products." },
+      { "role": "IoT Data Engineer", "desc": "Python pipeline collecting and processing sensor data, with real-time monitoring and MongoDB storage.\nData-driven irrigation: 15% less water on the monitored plots.\nOn-site sensor installation through to commissioning." },
       { "role": "Web Developer", "desc": "Design and development of web applications tailored to the needs of various clients.\nDeployment and maintenance of front-end and back-end infrastructures." },
       { "role": "Web Trainer – IoT Club at ISIMG", "desc": "Delivering web development training sessions (HTML, CSS, JavaScript, modern frameworks).\nMentoring students on IoT and web projects." }
     ]
@@ -61,13 +62,17 @@
     "engineeringLabel": "— Data Engineering & Pipelines",
     "analyticsLabel": "— Analytics & Visualisation",
     "viewLink": "View details →",
+    "codeLink": "View the code on GitHub",
     "engineering": [
+      { "title": "DVF Analytics: the French property market", "desc": "Airflow and dbt pipeline over 3.7 million rows of open data, leading to a Power BI report that shows what a given budget can buy." },
+      { "title": "Claims Medallion: reliable car-claims data for an insurer", "desc": "Databricks pipeline that joins claims, policies and weather, checks every row and only deploys when tests pass." },
       { "title": "Sales system data warehouse", "desc": "ELT pipeline ingesting historical sales data from multiple sources (an ERP system and a CRM) into a SQL Server data warehouse." },
       { "title": "Neo4J to relational database transformation tool", "desc": "Definition of transformation rules and implementation of the pipeline." },
       { "title": "Data lakehouse on AWS", "desc": "Design of a lakehouse (S3 + Glue + Athena) for high-performing YouTube trends with access management, optimized partitioning and automated data catalog." },
       { "title": "dbt modeling & Data Quality for Parisian energy consumption data", "desc": "dbt models with quality tests via Great Expectations, automatic documentation and CI/CD on GitHub Actions." }
     ],
     "analytics": [
+      { "title": "ILVEA: steering a distributor's sales and margins", "desc": "Power BI demo: from an error-ridden Excel export to a costed action plan." },
       { "title": "Real-time KPI dashboard", "desc": "Power BI dashboard based on the gold layer of the SQL Server sales data warehouse." }
     ]
   },
@@ -77,6 +82,6 @@
     "phoneLabel": "Phone number",
     "emailLabel": "Email",
     "locationLabel": "Location",
-    "form": { "name": "Your name", "email": "Your email", "subject": "Subject", "message": "Message", "send": "Send →", "sent": "Message sent ✓" }
+    "form": { "name": "Your name", "email": "Your email", "subject": "Subject", "message": "Message", "send": "Prepare the email →", "sent": "Your mail app is opening with the message ready to send. If nothing happens, write to me at" }
   }
 }

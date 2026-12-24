@@ -382,3 +382,28 @@ textarea.fi { min-height:130px;resize:vertical; }
   .pgrid { grid-template-columns:1fr; }
   footer { padding:1.25rem 1rem; }
 }
+
+/* CASE STUDY PAGES */
+.cs { padding:3rem 2rem 4rem;max-width:1200px;margin:0 auto;position:relative;z-index:1; }
+.cs-back { font-family:var(--fi);font-size:.9rem;font-weight:600;color:var(--txt4); }
+.cs-back:hover { color:var(--g1); }
+.cs-kicker { font-size:1rem;font-weight:600;color:var(--g1);margin-top:2rem; }
+.cs-title { font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;line-height:1.15;margin:.4rem 0 1.2rem;max-width:22ch;text-wrap:balance; }
+.cs-intro { font-family:var(--fi);font-size:1.1rem;line-height:1.7;color:var(--txt2);max-width:65ch;margin-bottom:1.5rem; }
+.cs-fig { margin-top:2.5rem; }
+.cs-fig img { width:100%;height:auto;border-radius:var(--r);border:1px solid rgba(255,255,255,.12); }
+.cs-fig figcaption { font-family:var(--fi);font-size:.9rem;color:var(--txt3);margin-top:.7rem; }
+.cs-facts { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 2rem;margin:3rem 0;padding:1.8rem 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12); }
+.cs-facts div { display:flex;flex-direction:column-reverse;justify-content:flex-end; }
+.cs-facts dd { font-size:2.2rem;font-weight:600;line-height:1.1; }
+.cs-facts dt { font-family:var(--fi);font-size:.92rem;line-height:1.45;color:var(--txt3);margin-top:.4rem; }
+.cs-sections { display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem; }
+.cs-sections h2 { font-size:1.35rem;font-weight:600;margin-bottom:.9rem; }
+.cs-sections ul { list-style:none;display:grid;gap:.8rem; }
+.cs-sections li { font-family:var(--fi);font-size:.98rem;line-height:1.6;color:var(--txt2); }
+.cs-gallery { display:grid;grid-template-columns:repeat(2,1fr);gap:0 1.5rem;margin-top:1rem; }
+.cs-note { font-family:var(--fi);font-size:.92rem;line-height:1.6;color:var(--txt3);max-width:70ch;margin:2.5rem 0 1.5rem; }
+@media (max-width:900px) { .cs-sections { grid-template-columns:1fr;gap:2rem; } .cs-facts { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:640px) { .cs { padding:2rem 1.25rem 3rem; } .cs-gallery { grid-template-columns:1fr; } .cs-facts dd { font-size:1.7rem; } }
+.cform-note { font-family:var(--fi);font-size:.95rem;line-height:1.6;color:var(--txt2); }
+.cform-note a { color:var(--g1);text-decoration:underline;text-underline-offset:3px; }

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Building2, Zap, Briefcase, GraduationCap, ChevronUp } from "lucide-react";
+import { Building2, Zap, Briefcase, GraduationCap, Leaf, ChevronUp } from "lucide-react";
 import { DATA } from "@/data/portfolio";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -9,6 +9,7 @@ type ExpDict = Dictionary["experiences"];
 const expLogos: Record<string, React.ReactNode> = {
   orange:    <Building2 size={22} strokeWidth={1.5} />,
   zap:       <Zap size={22} strokeWidth={1.5} />,
+  leaf:      <Leaf size={22} strokeWidth={1.5} />,
   briefcase: <Briefcase size={22} strokeWidth={1.5} />,
   grad:      <GraduationCap size={22} strokeWidth={1.5} />,
 };

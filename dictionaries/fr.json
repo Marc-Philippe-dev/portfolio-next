@@ -9,8 +9,8 @@
   "about": {
     "paragraphs": [
       "Je suis Data Engineer spécialisé dans la conception et le déploiement de pipelines de données scalables, l'orchestration de workflows complexes et la transformation de données brutes en insights actionnables.",
-      "Mon expertise couvre l'ensemble de la chaîne de valeur data : ingestion, transformation (ELT/ETL), stockage en data warehouse, et visualisation — sur des environnements cloud AWS et Azure.",
-      "Actuellement en poste en France, j'interviens sur des architectures data modernes (Airflow, Spark, dbt, Kafka) avec un focus constant sur la qualité, la fiabilité et la performance des systèmes."
+      "Mon expertise couvre l'ensemble de la chaîne de valeur data : ingestion, transformation (ELT/ETL), modélisation et visualisation, avec Microsoft Fabric, Azure, Databricks et PySpark.",
+      "Diplômé du Master Datascale de l'Université Paris-Saclay et passé par Orange Innovation, je suis disponible immédiatement, en Île-de-France et partout en France."
     ]
   },
   "skills": {
@@ -36,8 +36,9 @@
   "experiences": {
     "sectionTitle": "Expériences professionnelles",
     "items": [
-      { "role": "Data Engineer", "desc": "Conception et développement d'un pipeline de collecte de données d'usage Microsoft 365 sur Microsoft Fabric, dans le cadre de la transformation data de l'entreprise." },
+      { "role": "Data Engineer", "desc": "Conception d'un lakehouse en trois couches sur Microsoft Fabric (PySpark, Data Factory) pour suivre l'usage de Microsoft 365 à l'échelle du groupe.\nTableaux de bord Power BI (modèle en étoile, DAX) pour ajuster les licences à l'usage réel et suivre l'empreinte numérique.\nProtection des données personnelles : anonymisation et accès limités par périmètre métier." },
       { "role": "Co-fondateur & Concepteur de bases de données", "desc": "Co-création d'une startup spécialisée dans le design et développement web & mobile.\nConception et modélisation des bases de données pour les produits de la startup." },
+      { "role": "Data Engineer IoT", "desc": "Pipeline Python de collecte et de traitement des données de capteurs, avec suivi en temps réel et stockage MongoDB.\nIrrigation pilotée par la donnée : 15 % d'eau en moins sur les parcelles suivies.\nInstallation des capteurs sur le terrain, jusqu'à la mise en service." },
       { "role": "Développeur Web", "desc": "Conception et développement d'applications web adaptées aux besoins de clients variés.\nDéploiement et maintenance d'infrastructures front-end et back-end." },
       { "role": "Formateur Web – Club IoT de l'ISIMG", "desc": "Animation de sessions de formation en développement web (HTML, CSS, JavaScript, frameworks modernes).\nEncadrement d'étudiants sur des projets IoT et web." }
     ]
@@ -61,13 +62,17 @@
     "engineeringLabel": "— Data Engineering & Pipelines",
     "analyticsLabel": "— Analytics & Visualisation",
     "viewLink": "Voir en détail →",
+    "codeLink": "Voir le code sur GitHub",
     "engineering": [
+      { "title": "DVF Analytics : le marché immobilier français", "desc": "Pipeline Airflow et dbt sur 3,7 millions de lignes de données publiques, jusqu'à un rapport Power BI qui dit ce que l'on peut acheter avec son budget." },
+      { "title": "Claims Medallion : fiabiliser les sinistres auto d'un assureur", "desc": "Pipeline Databricks qui croise sinistres, contrats et météo, contrôle chaque ligne et ne se déploie que si les tests passent." },
       { "title": "Data warehouse d'un système de vente", "desc": "Pipeline ELT ingérant des données historiques de vente depuis plusieurs sources (un système ERP et un CRM) vers un data warehouse SQL Server." },
       { "title": "Outil de transformation d'une BD Neo4J vers une BD relationnelle  ", "desc": "Définition des règles de transformation et mise en place du pipeline." },
       { "title": "Data lakehouse sur AWS ", "desc": "Conception d'un lakehouse (S3 + Glue + Athena) des tendances performantes sur YouTube avec gestion des accès, partitionnement optimisé et catalogue de données automatisé." },
       { "title": "Modélisation dbt & Data Quality de données de consommation energétique Parisienne", "desc": "Modèles dbt avec tests de qualité via Great Expectations, documentation automatique et CI/CD sur GitHub Actions."}
     ],
     "analytics": [
+      { "title": "ILVEA : piloter les ventes et les marges d'un distributeur", "desc": "Démo Power BI : d'un export Excel plein d'erreurs à un plan d'action chiffré." },
       { "title": "Dashboard KPIs temps réel", "desc": "Dashboard Power BI basée sur la couche gold du data warehoure de ventes SQL Server" }
     ]
   },
@@ -77,7 +82,7 @@
     "phoneLabel": "N° Téléphone",
     "emailLabel": "Email",
     "locationLabel": "Localisation",
-    "form": { "name": "Votre nom", "email": "Votre mail", "subject": "L'objet", "message": "Message", "send": "Envoyer →", "sent": "Message envoyé ✓" }
+    "form": { "name": "Votre nom", "email": "Votre mail", "subject": "L'objet", "message": "Message", "send": "Préparer l'e-mail →", "sent": "Votre messagerie s'ouvre avec le message prêt à envoyer. Si rien ne se passe, écrivez-moi à" }
   }
 }
 

@@ -19,7 +19,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <RevealWrapper>
-      <Hero dict={dict.hero} />
+      <Hero dict={dict.hero} lang={lang} />
       <Ticker />
       <About dict={dict.about} />
       <div className="hdiv" />
@@ -32,7 +32,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Experiences dict={dict.experiences} />
       <div className="hdiv" />
       {/* <Testimonials dict={dict.testimonials} /> */}
-      <CTA dict={dict.cta} />
+      <CTA dict={dict.cta} href={`/${lang}/contact`} />
       <Footer />
     </RevealWrapper>
   );

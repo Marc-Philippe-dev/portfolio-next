@@ -30,7 +30,7 @@ export default function Footer() {
       <span className="ft-copy">{copyright}</span>
       <div className="ft-social">
         {socials.map((s, i) => (
-          <a key={i} href={s.href}>{socialIcons[s.icon] ?? s.icon}</a>
+          <a key={i} href={s.href} aria-label={s.icon} target="_blank" rel="noopener noreferrer">{socialIcons[s.icon] ?? s.icon}</a>
         ))}
       </div>
     </footer>

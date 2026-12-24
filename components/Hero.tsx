@@ -12,7 +12,7 @@ const statIcons: Record<string, React.ReactNode> = {
   rocket: <Rocket size={22} strokeWidth={1.6} />,
 };
 
-export default function Hero({ dict }: { dict: HeroDict }) {
+export default function Hero({ dict, lang }: { dict: HeroDict; lang: string }) {
   const { personal: p } = DATA;
   return (
     <section className="hero">
@@ -28,8 +28,8 @@ export default function Hero({ dict }: { dict: HeroDict }) {
             ))}
           </p>
           <div className="hero-btns">
-            <Link href="/contact" className="btn btn-primary">{dict.ctaPrimary}</Link>
-            <Link href="/projects" className="btn btn-outline">{dict.ctaSecondary}</Link>
+            <Link href={`/${lang}/contact`} className="btn btn-primary">{dict.ctaPrimary}</Link>
+            <Link href={`/${lang}/projects`} className="btn btn-outline">{dict.ctaSecondary}</Link>
           </div>
         </div>
       </div>

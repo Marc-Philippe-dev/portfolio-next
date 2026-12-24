@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { BarChart2, BrainCircuit, TrendingUp, SearchCheck } from "lucide-react";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -17,7 +18,7 @@ const projectIcons: Record<string, React.ReactNode> = {
 type ProjectMeta = { tags: string[]; thumb: string | null; link: string; icon?: string };
 type ProjectText = { title: string; desc: string };
 
-function ProjectGrid({ meta, text, viewLink }: { meta: ProjectMeta[]; text: ProjectText[]; viewLink: string }) {
+function ProjectGrid({ meta, text, viewLink, lang }: { meta: ProjectMeta[]; text: ProjectText[]; viewLink: string; lang: string }) {
   return (
     <div className="pgrid">
       {meta.map((p, i) => (
@@ -33,7 +34,9 @@ function ProjectGrid({ meta, text, viewLink }: { meta: ProjectMeta[]; text: Proj
             <div className="pdesc">{text[i]?.desc}</div>
             <div className="pfoot">
               <div className="ptags">{p.tags.map((t, j) => <span key={j} className="tag">{t}</span>)}</div>
-              <a href={p.link} className="plink">{viewLink}</a>
+              {p.link.startsWith("/")
+                ? <Link href={`/${lang}${p.link}`} className="plink">{viewLink}</Link>
+                : p.link !== "#" && <a href={p.link} className="plink" target="_blank" rel="noopener noreferrer">{viewLink}</a>}
             </div>
           </div>
         </div>
@@ -54,10 +57,10 @@ export default async function Projects({ params }: { params: Promise<{ lang: str
         <h1>{p.heroLine1} <span className="gt-ul">{p.heroLine2}</span></h1>
       </div>
       <div className="p-lbl">{p.engineeringLabel}</div>
-      <ProjectGrid meta={DATA.projects.engineering} text={p.engineering} viewLink={p.viewLink} />
+      <ProjectGrid meta={DATA.projects.engineering} text={p.engineering} viewLink={p.viewLink} lang={lang} />
       <div className="p-lbl">{p.analyticsLabel}</div>
-      <ProjectGrid meta={DATA.projects.analytics} text={p.analytics} viewLink={p.viewLink} />
-      <CTA dict={dict.cta} />
+      <ProjectGrid meta={DATA.projects.analytics} text={p.analytics} viewLink={p.viewLink} lang={lang} />
+      <CTA dict={dict.cta} href={`/${lang}/contact`} />
       <Footer />
     </RevealWrapper>
   );
