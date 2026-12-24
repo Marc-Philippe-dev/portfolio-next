@@ -59,21 +59,13 @@
   "projects": {
     "heroLine1": "A SELECTION OF",
     "heroLine2": "MY PROJECTS",
-    "engineeringLabel": "— Data Engineering & Pipelines",
-    "analyticsLabel": "— Analytics & Visualisation",
-    "viewLink": "View details →",
+    "viewLink": "View project →",
     "codeLink": "View the code on GitHub",
-    "engineering": [
+    "items": [
       { "title": "DVF Analytics: the French property market", "desc": "Airflow and dbt pipeline over 3.7 million rows of open data, leading to a Power BI report that shows what a given budget can buy." },
       { "title": "Claims Medallion: reliable car-claims data for an insurer", "desc": "Databricks pipeline that joins claims, policies and weather, checks every row and only deploys when tests pass." },
-      { "title": "Sales system data warehouse", "desc": "ELT pipeline ingesting historical sales data from multiple sources (an ERP system and a CRM) into a SQL Server data warehouse." },
-      { "title": "Neo4J to relational database transformation tool", "desc": "Definition of transformation rules and implementation of the pipeline." },
-      { "title": "Data lakehouse on AWS", "desc": "Design of a lakehouse (S3 + Glue + Athena) for high-performing YouTube trends with access management, optimized partitioning and automated data catalog." },
-      { "title": "dbt modeling & Data Quality for Parisian energy consumption data", "desc": "dbt models with quality tests via Great Expectations, automatic documentation and CI/CD on GitHub Actions." }
-    ],
-    "analytics": [
-      { "title": "ILVEA: steering a distributor's sales and margins", "desc": "Power BI demo: from an error-ridden Excel export to a costed action plan." },
-      { "title": "Real-time KPI dashboard", "desc": "Power BI dashboard based on the gold layer of the SQL Server sales data warehouse." }
+      { "title": "ILVEA: steering a distributor's sales and margins", "desc": "Power BI demo that starts from an error-ridden Excel export and ends with a costed action plan." },
+      { "title": "Sales system data warehouse", "desc": "CRM and ERP data brought together in one clean model, ready for analysis." }
     ]
   },
   "contact": {

@@ -81,20 +81,13 @@ export const DATA = {
     { avatar: "/assets/avatar3.png" },
   ],
 
-  projects: {
-    engineering: [
-      { tags: ["Airflow", "dbt", "PostgreSQL", "Power BI"], thumb: "/assets/projects/dvf-market.webp", link: "/projects/dvf" },
-      { tags: ["Databricks", "PySpark", "Delta Lake"], thumb: "/assets/projects/claims-dashboard.webp", link: "/projects/claims" },
-      { tags: ["SQL", "T-SQL", "SQL Server"],            thumb: "/assets/Data_warehouse_data_architecture.png", link: "/projects/data-warehouse" },
-      { tags: ["Python", "Neo4j", "Sqlite", "SQL"],              thumb: "/assets/neo4j-RDBMS.png", link: "#" },
-      { tags: ["AWS", "Glue", "Athena", "Terraform"],              thumb: "/assets/AWS.jpeg", link: "#" },
-      { tags: ["dbt", "SQL", "Great Expectations", "GitHub CI"],   thumb: "/assets/proj5.png", link: "#" },
-    ],
-    analytics: [
-      { tags: ["Power BI", "DAX", "Power Query"], thumb: "/assets/projects/ilvea-accueil.webp", link: "/projects/ilvea" },
-      { tags: ["Power BI", "SQL"],                thumb: null, icon: "chart",   link: "#" }
-    ],
-  },
+  // Same order as "projects.items" in the dictionaries. Each slug has a case study in data/caseStudies.ts.
+  projects: [
+    { slug: "dvf",            tags: ["Airflow", "dbt", "PostgreSQL", "Power BI"], thumb: "/assets/projects/dvf-market.webp",       w: 1920, h: 1080, tint: "#0E4F4A" },
+    { slug: "claims",         tags: ["Databricks", "PySpark", "Delta Lake"],      thumb: "/assets/projects/claims-dashboard.webp", w: 1920, h: 946,  tint: "#1D3F66" },
+    { slug: "ilvea",          tags: ["Power BI", "DAX", "Power Query"],           thumb: "/assets/projects/ilvea-accueil.webp",    w: 1920, h: 1080, tint: "#6B4418" },
+    { slug: "data-warehouse", tags: ["SQL Server", "T-SQL", "ETL"],               thumb: "/assets/projects/dwh-architecture.webp", w: 1029, h: 651,  tint: "#3B3A78" },
+  ],
 
   contact: {
     phone: "+33 773907920",
