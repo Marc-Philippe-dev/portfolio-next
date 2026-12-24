@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Ticker />
       <About dict={dict.about} />
       <div className="hdiv" />
-      <Skills dict={dict.skills} />
+      <Skills dict={dict.skills} lang={lang} />
       <div className="hdiv" />
       <Services dict={dict.services} />
       <div className="hdiv" />

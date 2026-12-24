@@ -11,7 +11,7 @@ const tabIcons: Record<string, React.ReactNode> = {
   tools:    <Wrench size={15} strokeWidth={1.8} />,
 };
 
-export default function Skills({ dict }: { dict: SkillsDict }) {
+export default function Skills({ dict, lang }: { dict: SkillsDict; lang: "fr" | "en" }) {
   const [active, setActive] = useState(0);
   const cat = DATA.skillsCategories[active];
   return (
@@ -29,7 +29,7 @@ export default function Skills({ dict }: { dict: SkillsDict }) {
         {cat.skills.map((s, i) => (
           <div key={i} className="sk-item reveal">
             <div className="sk-name">{s.name}</div>
-            <div className="sk-lbl">{s.lbl}</div>
+            <div className="sk-lbl">{s.lbl[lang]}</div>
           </div>
         ))}
       </div>

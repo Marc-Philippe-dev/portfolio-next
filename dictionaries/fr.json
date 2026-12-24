@@ -19,10 +19,10 @@
   "services": {
     "title": "Ce que je fais",
     "items": [
-      { "tag": "Data Pipelines & ETL", "title": "Pipeline de données", "desc": "Conception et déploiement de pipelines ELT/ETL robustes avec Airflow, Spark ou dbt — pour ingérer, transformer et livrer vos données à grande échelle." },
-      { "tag": "Data Analysis & Insights", "title": "Analytics & dashboarding", "desc": "Modélisation dimensionnelle, métriques fiables et visualisation via Power BI ou Tableau pour transformer vos données en décisions stratégiques." },
-      { "tag": "Data Architecture", "title": "Architecture data", "desc": "Conception d'architectures data modernes (lakehouse, data warehouse, streaming) adaptées à vos volumes et cas d'usage, sur AWS ou Azure." },
-      { "tag": "Cloud & DevOps Data", "title": "Cloud data solutions", "desc": "Architecture et déploiement de solutions data cloud-native sur AWS ou Azure, optimisées pour la performance, la sécurité et les coûts." }
+      { "tag": "Data Pipelines & ETL", "title": "Pipeline de données", "desc": "Conception et déploiement de pipelines ELT/ETL robustes avec Airflow, PySpark ou dbt, pour ingérer, transformer et livrer vos données à grande échelle." },
+      { "tag": "Data Analysis & Insights", "title": "Analytics & dashboarding", "desc": "Modélisation dimensionnelle, métriques fiables et visualisation dans Power BI pour transformer vos données en décisions stratégiques." },
+      { "tag": "Data Architecture", "title": "Architecture data", "desc": "Conception d'architectures data modernes (lakehouse, data warehouse) adaptées à vos volumes et cas d'usage, sur Microsoft Fabric ou Databricks." },
+      { "tag": "Cloud & DevOps Data", "title": "Cloud data solutions", "desc": "Architecture et déploiement de solutions data dans le cloud Azure, avec tests automatisés, déploiement continu et accès sécurisés." }
     ]
   },
   "formations": {
